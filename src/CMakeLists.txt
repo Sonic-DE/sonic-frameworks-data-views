@@ -1,6 +1,12 @@
 add_library(KF6ItemViews)
 add_library(KF6::ItemViews ALIAS KF6ItemViews)
 
+qt_extract_metatypes(KF6ItemViews OUTPUT_FILES METATYPES_FILE)
+
+# Lets QML modules that use these classes as base types see them (QTBUG-123052)
+get_filename_component(METATYPES_FILE_NAME ${METATYPES_FILE} NAME)
+target_sources(KF6ItemViews INTERFACE $<INSTALL_INTERFACE:${KDE_INSTALL_QTMETATYPESDIR}/${METATYPES_FILE_NAME}>)
+
 set_target_properties(KF6ItemViews PROPERTIES
     VERSION     ${KITEMVIEWS_VERSION}
     SOVERSION   ${KITEMVIEWS_SOVERSION}
@@ -73,6 +79,7 @@ ecm_generate_headers(KItemViews_CamelCase_HEADERS
 )
 
 install(TARGETS KF6ItemViews EXPORT KF6ItemViewsTargets ${KF_INSTALL_TARGETS_DEFAULT_ARGS})
+install(FILES ${METATYPES_FILE} DESTINATION ${KDE_INSTALL_QTMETATYPESDIR})
 
 install(FILES
   ${CMAKE_CURRENT_BINARY_DIR}/kitemviews_export.h
