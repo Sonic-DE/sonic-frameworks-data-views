@@ -40,14 +40,6 @@ target_sources(KF6ItemViews PRIVATE
 
 )
 
-ecm_qt_declare_logging_category(KF6ItemViews
-    HEADER kitemviews_debug.h
-    IDENTIFIER KITEMVIEWS_LOG
-    CATEGORY_NAME kf.itemviews
-    DESCRIPTION "KItemViews"
-    EXPORT KITEMVIEWS
-)
-
 ecm_generate_export_header(KF6ItemViews
     BASE_NAME KItemViews
     GROUP_BASE_NAME KF
@@ -62,7 +54,7 @@ ecm_generate_qdoc(KF6ItemViews kitemviews.qdocconf)
 
 target_include_directories(KF6ItemViews INTERFACE "$<INSTALL_INTERFACE:${KDE_INSTALL_INCLUDEDIR_KF}/KItemViews>")
 
-target_link_libraries(KF6ItemViews PUBLIC Qt6::Widgets)
+target_link_libraries(KF6ItemViews PUBLIC Qt6::Widgets PRIVATE Sonic::Logging)
 
 ecm_generate_headers(KItemViews_CamelCase_HEADERS
   HEADER_NAMES
@@ -91,12 +83,6 @@ install(FILES
 if(BUILD_DESIGNERPLUGIN)
     add_subdirectory(designer)
 endif()
-
-ecm_qt_install_logging_categories(
-    EXPORT KITEMVIEWS
-    FILE kitemviews.categories
-    DESTINATION "${KDE_INSTALL_LOGGINGCATEGORIESDIR}"
-)
 
 ecm_add_installed_library_check(KF6ItemViews
     PACKAGE_NAME "KF6ItemViews"

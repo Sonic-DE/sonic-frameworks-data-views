@@ -4,7 +4,7 @@ Sonic Frameworks Data Views provides the list, tree and category views that Soni
 
 ## Unreleased
 
-- Behind the scenes: the package now publishes type information, so QML code built on its views is checked and compiled fully.
+- Behind the scenes: the package now publishes type information, so QML code built on its views is checked and compiled fully, and its messages are written through SonicDE's own logging.
 
 ## 6.31.0 (2026-10-20)
 

@@ -23,10 +23,12 @@
 #include <QPainter>
 #include <QScrollBar>
 
-#include <kitemviews_debug.h>
+#include <Sonic/Logging/Log>
 
 #include "kcategorizedsortfilterproxymodel.h"
 #include "kcategorydrawer.h"
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.itemviews")
 
 // BEGIN: Private part
 
@@ -365,7 +367,7 @@ QString KCategorizedViewPrivate::categoryForIndex(const QModelIndex &index) cons
 {
     const auto indexModel = index.model();
     if (!indexModel || !proxyModel) {
-        qCWarning(KITEMVIEWS_LOG) << "Index or view doesn't contain model";
+        sonicWarning() << "Index or view doesn't contain model";
         return QString();
     }
 
