@@ -2,7 +2,7 @@
 
 Sonic Frameworks Data Views provides the list, tree and category views that SonicDE apps use to display information.
 
-## Unreleased
+## 6.33.0 (2026-12-29)
 
 - Behind the scenes: the package now publishes type information, so QML code built on its views is checked and compiled fully, and its messages are written through SonicDE's own logging.
 
